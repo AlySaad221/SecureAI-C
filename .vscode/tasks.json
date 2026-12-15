@@ -1,0 +1,57 @@
+{
+    "version":  "2.0.0",
+    "tasks":  [
+                  {
+                      "label":  "Build GUI",
+                      "type":  "process",
+                      "command":  "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+                      "args":  [
+                                   "-g",
+                                   "-std=c11",
+                                   "-Wall",
+                                   "gui.c",
+                                   "core.c",
+                                   "model.c",
+                                   "-o",
+                                   "secure-gui.exe",
+                                   "-mwindows",
+                                   "-lwinhttp",
+                                   "-lgdi32"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}",
+                                      "env":  {
+                                                  "Path":  "C:\\msys64\\ucrt64\\bin;${env:Path}"
+                                              }
+                                  },
+                      "problemMatcher":  [
+                                             "$gcc"
+                                         ]
+                  },
+                  {
+                      "label":  "Build CLI",
+                      "type":  "process",
+                      "command":  "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+                      "args":  [
+                                   "-g",
+                                   "-std=c11",
+                                   "-Wall",
+                                   "cli.c",
+                                   "core.c",
+                                   "model.c",
+                                   "-o",
+                                   "secure-cli.exe",
+                                   "-lwinhttp"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}",
+                                      "env":  {
+                                                  "Path":  "C:\\msys64\\ucrt64\\bin;${env:Path}"
+                                              }
+                                  },
+                      "problemMatcher":  [
+                                             "$gcc"
+                                         ]
+                  }
+              ]
+}

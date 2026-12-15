@@ -1,0 +1,2 @@
+A process is a running instance of a program. The operating system gives it a process ID (PID).
+A pipe carries data between processes. This project sends a request to curl through its standard input (stdin) and reads the reply from its standard output (stdout).
