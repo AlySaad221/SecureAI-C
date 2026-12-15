@@ -15,25 +15,14 @@ foreach ($tool in @('gcc','gdb')) {
     & "$compiler\$tool.exe" --version
     if ($LASTEXITCODE) { throw "$tool failed" }
 }
-$source = Join-Path $env:USERPROFILE 'Downloads\SecureAI-C\SecureAI-C\.vscode'
-$tasks = Get-Content "$source\tasks.json" -Raw | ConvertFrom-Json
-foreach ($task in $tasks.tasks) {
-    $task.command = "$compiler\gcc.exe"
-    $task.args = @('-g') + $task.args
-    $task.options | Add-Member env @{Path=("$compiler;" + '${env:Path}')} -Force
-}
-$launch = Get-Content "$source\launch.json" -Raw | ConvertFrom-Json
-foreach ($config in $launch.configurations) { $config.miDebuggerPath = "$compiler\gdb.exe" }
 foreach ($target in @('tests','cli','gui')) {
-    $flags = @('-g',"$target.c",'core.c','model.c','-lwinhttp','-o',"gcc-$target.exe")
+    $flags = @('-g',"$target.c",'core.c','model.c','-lwinhttp','-o',"secure-$target.exe")
     if ($target -eq 'gui') { $flags += @('-mwindows','-lgdi32') }
     & "$compiler\gcc.exe" @flags
     if ($LASTEXITCODE) { throw "$target build failed" }
 }
-.\gcc-tests.exe
+.\secure-tests.exe
 if ($LASTEXITCODE) { throw 'Tests failed' }
 code --install-extension ms-vscode.cpptools
 if ($LASTEXITCODE) { throw 'VS Code extension installation failed' }
-$tasks | ConvertTo-Json -Depth 10 | Set-Content .vscode\tasks.json -Encoding ascii
-$launch | ConvertTo-Json -Depth 10 | Set-Content .vscode\launch.json -Encoding ascii
 code -n .
