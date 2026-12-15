@@ -1,7 +1,13 @@
 # Secure AI - C Edition
-Native Windows GUI and CLI, written in C. No Python required. Both share core.c. The four original examples are retained.
+Native Windows GUI and CLI, written in C. No Python required. Both share core.c. 
 
-## VS Code (Windows)
+## Windows quick start
+
+Open the extracted repository root containing gui.c and .vscode in VS Code. The included tasks use C:\msys64\ucrt64\bin. No specific Downloads folder is required.
+
+For automatic setup, run `.\setup-gcc.ps1` in PowerShell from this folder. It installs or updates MSYS2 packages, builds the three executables, runs the offline tests and installs the VS Code C/C++ extension. Install Ollama separately as described below. After setup run `.\secure-gui.exe` or `.\secure-cli.exe`.
+
+## Manual setup in VS Code (Windows)
 1. Install MSYS2 UCRT64 GCC and GDB: in the UCRT64 terminal run `pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-gdb`.
 2. Add `C:\msys64\ucrt64\bin` to Windows PATH and restart VS Code. Install the Microsoft C/C++ extension. Verify `gcc --version` and `gdb --version` in the terminal.
 3. Open this folder in VS Code, press Ctrl+Shift+D, select Secure AI GUI (C), then F5. Alternatively run `gcc gui.c core.c model.c -o secure-gui.exe -mwindows -lwinhttp -lgdi32` then ` .\secure-gui.exe`.
