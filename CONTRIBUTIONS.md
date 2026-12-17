@@ -12,16 +12,19 @@ The five commits on `main` through [`19e5dd2`](https://github.com/AlySaad221/Sec
 | [`9ce783c`](https://github.com/AlySaad221/SecureAI-C/commit/9ce783ccc7a187cc2f6f797f0594fc1e1627c60e) | @AlySaad221 | Published the C source, build configuration, tests, and examples. |
 | [`bfa0a2c`](https://github.com/AlySaad221/SecureAI-C/commit/bfa0a2c6faa92ca5b355e6335883c365bc581184) | @AlySaad221 | Initialized the repository with a README. |
 
-## Project areas for documenting team credit
+## Team work plan mapped to the current C version
 
-| Area | Source or artifact |
-| --- | --- |
-| Windows GUI | [`gui.c`](gui.c) |
-| Terminal interface | [`cli.c`](cli.c) |
-| Request handling, local replies, and audit log | [`core.c`](core.c), [`core.h`](core.h) |
-| Local model connection | [`model.c`](model.c) |
-| Offline tests | [`tests.c`](tests.c) |
-| Build and setup | [`setup-gcc.ps1`](setup-gcc.ps1), [`build-msvc.cmd`](build-msvc.cmd) |
-| Documentation and demo material | [`README.md`](README.md), [`START-HERE.txt`](START-HERE.txt), [`Preview/`](Preview/) |
+The original plan assigned one task to each of eight numbered members. It described a Python/Tkinter prototype; the submitted Sentrix repository uses C, Win32, and WinHTTP. The table keeps the original role numbers and maps them to the current code. Role numbers are not confirmed names, and linked source files show where a component lives, not who authored it.
 
-Individual roles not evidenced by the commit history are pending team confirmation. To document an individual contribution, record the person's agreed name or GitHub handle, their specific work, and the matching commit, pull request, or project artifact. Work done outside Git can be credited as such without assigning an existing commit to someone who is not listed on it.
+| Plan owner | Planned responsibility | Evidence in the current version |
+| --- | --- | --- |
+| Member 1 | CLI and request routing | [`cli.c`](cli.c) runs the terminal input loop; [`core.c`](core.c) provides the shared request handler. |
+| Member 2 | Prompt validation | [`core.c`](core.c) screens questions and note text before model requests; [`tests.c`](tests.c) contains offline checks. |
+| Member 3 | Read-only notes | [`core.c`](core.c) reads from the allowed notes folder with file type and size limits; see [`tests.c`](tests.c). |
+| Member 4 | Local model connection | [`model.c`](model.c) connects to Ollama on loopback with WinHTTP instead of a `curl` subprocess. |
+| Member 5 | Desktop interface | [`gui.c`](gui.c) implements the Win32 window, example controls, request input, and result panel. |
+| Member 6 | Responsive GUI execution | [`gui.c`](gui.c) uses a worker thread for requests and hands results back to the window. |
+| Member 7 | Audit logging and outcomes | [`core.c`](core.c) records the time, action, and outcome without logging prompt or reply text. |
+| Member 8 | Integration and setup | [VS Code launch profiles](.vscode/launch.json), [GCC setup](setup-gcc.ps1), and [launch documentation](START-HERE.txt). |
+
+The team can confirm each role's actual owner and cite any original commit, pull request, or project artifact. Work done outside Git can be credited as such without changing historical commit authors. The offline checks do not verify a live Ollama response.
