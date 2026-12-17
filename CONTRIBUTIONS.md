@@ -12,19 +12,19 @@ The five commits on `main` through [`19e5dd2`](https://github.com/AlySaad221/Sec
 | [`9ce783c`](https://github.com/AlySaad221/SecureAI-C/commit/9ce783ccc7a187cc2f6f797f0594fc1e1627c60e) | @AlySaad221 | Published the C source, build configuration, tests, and examples. |
 | [`bfa0a2c`](https://github.com/AlySaad221/SecureAI-C/commit/bfa0a2c6faa92ca5b355e6335883c365bc581184) | @AlySaad221 | Initialized the repository with a README. |
 
-## Team work plan mapped to the current C version
+## Team responsibilities
 
-The original plan assigned one task to each of eight numbered members. It described a Python/Tkinter prototype; the submitted Sentrix repository uses C, Win32, and WinHTTP. The table keeps the original role numbers and maps them to the current code. Role numbers are not confirmed names, and linked source files show where a component lives, not who authored it.
+The eight roles follow the team-provided order and are mapped to the C/Win32 Sentrix implementation. Each member owns one component, one focused verification task, and the explanation of that task at the discussion. These are assigned responsibilities, not claims of historical commit authorship or completed verification.
 
-| Plan owner | Planned responsibility | Evidence in the current version |
-| --- | --- | --- |
-| Member 1 | CLI and request routing | [`cli.c`](cli.c) runs the terminal input loop; [`core.c`](core.c) provides the shared request handler. |
-| Member 2 | Prompt validation | [`core.c`](core.c) screens questions and note text before model requests; [`tests.c`](tests.c) contains offline checks. |
-| Member 3 | Read-only notes | [`core.c`](core.c) reads from the allowed notes folder with file type and size limits; see [`tests.c`](tests.c). |
-| Member 4 | Local model connection | [`model.c`](model.c) connects to Ollama on loopback with WinHTTP instead of a `curl` subprocess. |
-| Member 5 | Desktop interface | [`gui.c`](gui.c) implements the Win32 window, example controls, request input, and result panel. |
-| Member 6 | Responsive GUI execution | [`gui.c`](gui.c) uses a worker thread for requests and hands results back to the window. |
-| Member 7 | Audit logging and outcomes | [`core.c`](core.c) records the time, action, and outcome without logging prompt or reply text. |
-| Member 8 | Integration and setup | [VS Code launch profiles](.vscode/launch.json), [GCC setup](setup-gcc.ps1), and [launch documentation](START-HERE.txt). |
+| # | Member | Component and scope | Verification to own |
+| --- | --- | --- | --- |
+| 1 | Aly Saadeldin Saad | **CLI and request routing.** Terminal input, command handling, and handoff to the shared request handler. [`cli.c`](cli.c), [`core.c`](core.c) | Run `/help` and an unsupported command; explain how they are routed and what the CLI returns. |
+| 2 | Jomana Hany | **Prompt validation.** Explain how the same screening rules are used for question and note text, and where the rule-based approach is limited. [`core.c`](core.c), [`tests.c`](tests.c) | Rerun the existing offline validation checks and explain what they verify and what they do not establish. |
+| 3 | Marina Mourad | **Read-only notes.** File access policy and how an eligible note reaches the request handler. [`core.c`](core.c), [`tests.c`](tests.c) | Read a normal note and verify that an oversized fixture is rejected. Explain the size limit. |
+| 4 | Jomana Ahmed | **Local model connection.** WinHTTP request to Ollama and handling of responses and service errors. [`model.c`](model.c) | On Windows, verify one ordinary model reply with Ollama available and a clear error when the service and automatic startup are unavailable. |
+| 5 | Karim Sherif Ibrahim | **Desktop interface.** Example selection, request input and output display in the Win32 GUI. [`gui.c`](gui.c) | Select an ordinary example, edit it, run it, and confirm that the response is shown in the result panel. |
+| 6 | Karim Sherif Sobhy | **Responsive GUI execution.** Worker-thread lifecycle, handoff of the result to the window, and Run-button state. [`gui.c`](gui.c) | During a slow request, verify that the window responds, a second request is not started, and Run is re-enabled on completion. |
+| 7 | Kermina Kirollos | **Audit logging and outcomes.** Record the time, action and result without storing prompt or reply content. [`core.c`](core.c) | Inspect a local test log after requests with different outcomes and confirm that it contains no prompt or reply text. |
+| 8 | Mohamed Elbayoumy | **Integration and setup.** VS Code launch profiles, GCC setup, and handoff instructions for the two interfaces. [VS Code profiles](.vscode/launch.json), [GCC setup](setup-gcc.ps1), [launch guide](START-HERE.txt) | From a fresh Windows checkout, follow the setup guide and confirm that both the CLI and GUI start. Record any setup limitation. |
 
-The team can confirm each role's actual owner and cite any original commit, pull request, or project artifact. Work done outside Git can be credited as such without changing historical commit authors. The offline checks do not verify a live Ollama response.
+To add personal GitHub evidence, link each member's genuine commit or pull request once available. Work done outside Git can be credited with the relevant artifact or test record. The offline suite does not establish that a live Ollama response works.
