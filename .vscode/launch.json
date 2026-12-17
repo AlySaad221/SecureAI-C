@@ -2,10 +2,10 @@
     "version":  "0.2.0",
     "configurations":  [
                            {
-                               "name":  "Secure AI GUI (C)",
+                               "name":  "Sentrix GUI (C)",
                                "type":  "cppdbg",
                                "request":  "launch",
-                               "program":  "${workspaceFolder}/secure-gui.exe",
+                               "program":  "${workspaceFolder}/Sentrix-gui.exe",
                                "cwd":  "${workspaceFolder}",
                                "MIMode":  "gdb",
                                "miDebuggerPath":  "C:\\msys64\\ucrt64\\bin\\gdb.exe",
@@ -13,10 +13,10 @@
                                "externalConsole":  false
                            },
                            {
-                               "name":  "Secure AI CLI (C)",
+                               "name":  "Sentrix CLI (C)",
                                "type":  "cppdbg",
                                "request":  "launch",
-                               "program":  "${workspaceFolder}/secure-cli.exe",
+                               "program":  "${workspaceFolder}/Sentrix-cli.exe",
                                "cwd":  "${workspaceFolder}",
                                "MIMode":  "gdb",
                                "miDebuggerPath":  "C:\\msys64\\ucrt64\\bin\\gdb.exe",
@@ -25,3 +25,4 @@
                            }
                        ]
 }
+

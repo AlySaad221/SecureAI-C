@@ -13,7 +13,7 @@
                                    "core.c",
                                    "model.c",
                                    "-o",
-                                   "secure-gui.exe",
+                                   "Sentrix-gui.exe",
                                    "-mwindows",
                                    "-lwinhttp",
                                    "-lgdi32"
@@ -40,7 +40,7 @@
                                    "core.c",
                                    "model.c",
                                    "-o",
-                                   "secure-cli.exe",
+                                   "Sentrix-cli.exe",
                                    "-lwinhttp"
                                ],
                       "options":  {
@@ -55,3 +55,4 @@
                   }
               ]
 }
+

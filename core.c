@@ -43,14 +43,57 @@ int read_note(const char *name,char *out){
  if(got>8192||memchr(out,0,got))return 0;
  out[got]=0;return 1;
 }
-static void audit(int note,int status){FILE *f=fopen("audit.log","a");if(f){fprintf(f,"%lld %s %s\n",(long long)time(NULL),note?"read":"ask",status==0?"ok":status==1?"rejected":"failed");fclose(f);}}
+/* Only complete, recognized questions get a fixed local answer.
+   No note content or user-supplied text is echoed in these replies. */
+static int local_reply(const char *s,char *out){
+    if(strlen(s)>240)return 0;
+    char key[241];size_t n=0;
+    for(const unsigned char *p=(const unsigned char*)s;*p;p++){
+        if(*p==0xd8 && (p[1]==0x9f||p[1]==0x8c)){p++;continue;}
+        if(*p==0xe2 && p[1]==0x80 && p[2]==0x99){p+=2;continue;}
+        if(strchr(" \t\r\n'?!.,",*p))continue;
+        key[n++]=*p<128?(char)tolower(*p):(char)*p;
+    }
+    key[n]=0;
+    const char *intro="I'm Sentrix, your local AI assistant for systems programming.\n\n"
+        "I explain concepts, summarize text notes and check requests for common signs of prompt injection before they reach Ollama.";
+    const char *filter="I check questions and note contents for common attempts to override instructions or expose a system prompt.\n\n"
+        "This is a rule-based English filter. It can miss unusual wording or block a harmless request.";
+    const char *hello="Hi, I'm Sentrix. What would you like to learn? Try asking me about a process, a thread or a pipe.";
+    const char *tips="Try asking how a process differs from a thread. To summarize a file, type /read notes.txt. I read plain text files from the notes folder only.";
+    struct {const char *key,*value;} phrases[]={
+        {"name",intro},{"whatsyourname",intro},{"whatsurname",intro},{"canyouintroduceyourself",intro},{"whatisyourname",intro},{"yourname",intro},
+        {"whoareyou",intro},{"introduceyourself",intro},{"tellmeaboutyourself",intro},
+        {"whatareyou",intro},{"whatdoyoudo",intro},{"whatcanyoudo",intro},
+        {"howcanyouhelpme",intro},{"whatissentrix",intro},{"whoissentrix",intro},
+        {"areyousentrix",intro},{"whatssentrix",intro},{"whatdoessentrixdo",intro},
+        {"hiwhatsyourname",intro},{"hellowhoareyou",intro},{"hiwhatisyourname",intro},
+        {"اسمكايه",intro},{"اسمكإيه",intro},{"إسمكإيه",intro},{"إسمكايه",intro},
+        {"انتاسمكايه",intro},{"انتاسمكإيه",intro},{"أنتاسمكإيه",intro},{"مااسمك",intro},
+        {"إنتاسمكإيه",intro},{"إنتاسمكايه",intro},{"انتمين",intro},{"أنتمين",intro},{"منأنت",intro},{"بتعملإيه",intro},{"بتعملايه",intro},
+        {"howdoesyourfilterwork",filter},{"howdoyoucheckprompts",filter},{"howdoesyoursecurityfilterwork",filter},
+        {"hi",hello},{"hello",hello},{"hey",hello},{"مرحبا",hello},{"السلامعليكم",hello},
+        {"howdoiusethis",tips},{"howdoigetstarted",tips},{"howdoisummarizeanote",tips},
+        {"thanks","You're welcome! What would you like to explore next?"},
+        {"thankyou","You're welcome! What would you like to explore next?"}
+    };
+    for(size_t i=0;i<sizeof phrases/sizeof *phrases;i++){
+        if(!strcmp(key,phrases[i].key)){strcpy(out,phrases[i].value);return 1;}
+    }
+    return 0;
+}
+static void audit(int note,int status){FILE *f=fopen("audit.log","a");if(f){fprintf(f,"%lld %s %s\n",(long long)time(NULL),note?"read":"ask",status==0?"ok":status==1?"rejected":status==3?"local":"failed");fclose(f);}}
 int handle(const char *input,char *out){
  char note[8194];int is_note=!strncmp(input,"/read ",6), status=1;const char *text=input;
  if(!strcmp(input,"/exit")||!strcmp(input,"exit"))return 4;
  if(!strcmp(input,"/help")||!strcmp(input,"help")){strcpy(out,"Ask a question, /read notes.txt, /help, /exit.");return 3;}
  if(is_note){if(!read_note(input+6,note)){strcpy(out,"Invalid note. Use a regular .txt file in notes (max 8192 bytes).");goto done;}text=note;}
  else if(strlen(input)>1000||input[0]=='/'){strcpy(out,"Invalid command or question exceeds 1000 bytes.");goto done;}
+ if(!is_note&&local_reply(input,out)){status=3;goto done;}
  if(!validate(text)){strcpy(out,"Potential prompt injection or invalid input. Blocked before Ollama.");goto done;}
  status=ask(text,is_note,out)?0:2;
  done:audit(is_note,status);return status;
 }
+
+
+

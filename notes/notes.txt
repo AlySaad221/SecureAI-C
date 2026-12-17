@@ -1,2 +1,2 @@
-A process is a running instance of a program. The operating system gives it a process ID (PID).
-A pipe carries data between processes. This project sends a request to curl through its standard input (stdin) and reads the reply from its standard output (stdout).
+A process is a running instance of a program. The operating system assigns each process a process ID (PID).
+A thread is a unit of execution within a process. Sentrix uses a worker thread to keep its interface responsive while WinHTTP sends a request to the local Ollama service.

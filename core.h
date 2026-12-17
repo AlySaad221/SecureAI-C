@@ -7,3 +7,4 @@ int read_note(const char *name,char *out);
 int handle(const char *input,char *out);
 int ask(const char *text,int note,char *out);
 #endif
+

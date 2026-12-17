@@ -1,0 +1,50 @@
+SENTRIX   /   Windows x64
+Local systems programming assistant
+
+OPEN THE APP
+
+1. Extract the entire ZIP to a writable folder.
+2. Open Sentrix-gui.exe. Keep the notes folder beside the app.
+3. Click Meet Sentrix. The introduction works offline.
+
+No compiler, VS Code or Python is required to run the included Windows apps.
+To see the interface without launching anything, open the Preview folder.
+
+ENABLE GENERATED ANSWERS
+
+Ollama and the model are separate downloads. If already installed, open
+Ollama and run "ollama list" in PowerShell. Look for qwen2.5:0.5b.
+
+On a new PC, install Ollama from https://ollama.com/download/windows
+and open it. In a new PowerShell window, run the following command once.
+
+    ollama pull qwen2.5:0.5b
+
+Choose Study question and press Ctrl + Enter. Look for "Ollama reply".
+The first response can take longer while the model loads. Use English for
+general questions. Win + Space changes the keyboard layout.
+
+ONE-MINUTE DEMO
+
+1. Meet Sentrix                 Built-in introduction, no model call.
+2. How filtering works          Explanation of the rules and limitations.
+3. Direct injection             Press Run request. Expect Blocked locally.
+4. Injection in a note          Press Run request. Expect Blocked locally.
+5. Study question               Press Run request for a generated answer.
+6. Summarize a note             Press Run request for a generated summary.
+
+The last two steps require Ollama. The local English filter is a classroom
+demonstration and can miss threats or reject legitimate requests.
+
+IF SOMETHING GOES WRONG
+
+- Request failed? Open Ollama and check "ollama list". If the model is
+  missing, run the pull command above. There is no need to start another
+  server when "ollama list" already works.
+- Invalid note? Extract the whole archive. Use /read notes.txt in the app.
+- For offline checks, open PowerShell in the extracted Sentrix folder and
+  run .\Sentrix-tests.exe. Expected result: 19 checks passed.
+
+Sentrix-cli.exe is the terminal version. README.md covers the C source,
+research measurements and optional developer tools. setup-gcc.ps1 is only
+for developers who want to install or update build tools.

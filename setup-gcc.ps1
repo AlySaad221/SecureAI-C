@@ -16,13 +16,14 @@ foreach ($tool in @('gcc','gdb')) {
     if ($LASTEXITCODE) { throw "$tool failed" }
 }
 foreach ($target in @('tests','cli','gui')) {
-    $flags = @('-g',"$target.c",'core.c','model.c','-lwinhttp','-o',"secure-$target.exe")
+    $flags = @('-g',"$target.c",'core.c','model.c','-lwinhttp','-o',"Sentrix-$target.exe")
     if ($target -eq 'gui') { $flags += @('-mwindows','-lgdi32') }
     & "$compiler\gcc.exe" @flags
     if ($LASTEXITCODE) { throw "$target build failed" }
 }
-.\secure-tests.exe
+.\Sentrix-tests.exe
 if ($LASTEXITCODE) { throw 'Tests failed' }
 code --install-extension ms-vscode.cpptools
 if ($LASTEXITCODE) { throw 'VS Code extension installation failed' }
 code -n .
+
